@@ -29,6 +29,23 @@ function App() {
     },
   ];
 
+  const [playListName, setPlaylistName] = useState("90s Favorites");
+
+  const [playListTracks, setPlaylistTracks] = useState([
+    {
+      id: 4,
+      name: "Bitter Sweet Symphony",
+      artist: "The Verve",
+      album: "Urban Hymns",
+    },
+    {
+      id: 5,
+      name: "Common People",
+      artist: "Pulp",
+      album: "Different Class",
+    },
+  ]);
+
   return (
     <div>
       <h1> Jamming </h1>
@@ -37,7 +54,7 @@ function App() {
       <div className="playlist-container">
         <SearchResults tracks={tracks} />
 
-        <Playlist />
+        <Playlist playListName={playListName} playListTracks={playListTracks} />
       </div>
     </div>
   );

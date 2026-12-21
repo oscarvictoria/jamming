@@ -1,12 +1,12 @@
 import React from "react";
 import Tracklist from "./Tracklist";
 
-function Playlist() {
+function Playlist(props) {
   return (
     <div>
-      <h2> Playlist </h2>
+      <h2> Playlist: {props.playListName} </h2>
 
-      <Tracklist tracks={[]} />
+      <Tracklist tracks={props.playListTracks} />
       <button> Save to Spotify </button>
     </div>
   );
