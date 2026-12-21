@@ -6,7 +6,7 @@ function Playlist() {
     <div>
       <h2> Playlist </h2>
 
-      <Tracklist />
+      <Tracklist tracks={[]} />
       <button> Save to Spotify </button>
     </div>
   );

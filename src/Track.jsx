@@ -1,21 +1,12 @@
 import React from "react";
+import Tracklist from "./Tracklist";
 
-function Track() {
+function Track(props) {
   return (
-    <div>
-      <li>
-        <h3> Song Name </h3>
-        <p> Artist</p>
-      </li>
-      <li>
-        <h3> Song Name </h3>
-        <p> Artist</p>
-      </li>
-      <li>
-        <h3> Song Name </h3>
-        <p> Artist</p>
-      </li>
-    </div>
+    <li>
+      <p> {props.track.name} </p>
+      {props.track.artist} | {props.track.album}
+    </li>
   );
 }
 

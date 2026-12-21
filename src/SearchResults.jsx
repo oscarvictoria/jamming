@@ -2,11 +2,11 @@ import React from "react";
 import Tracklist from "./Tracklist";
 import Playlist from "./Playlist";
 
-function SearchResults() {
+function SearchResults(props) {
   return (
     <div>
       <h2> Search Results </h2>
-      <Tracklist />
+      <Tracklist tracks={props.tracks} />
       {/* <Playlist /> */}
     </div>
   );

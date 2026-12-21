@@ -8,13 +8,34 @@ import SearchResults from "./SearchResults";
 import Playlist from "./Playlist";
 
 function App() {
+  const tracks = [
+    {
+      id: 1,
+      name: "Wonderwall",
+      artist: "Oasis",
+      album: "Morning Glory?",
+    },
+    {
+      id: 2,
+      name: "Slide Away",
+      artist: "Oasis",
+      album: "Definitely Maybe",
+    },
+    {
+      id: 3,
+      name: "Don't Look Back in Anger",
+      artist: "Oasis",
+      album: "Morning Glory?",
+    },
+  ];
+
   return (
     <div>
       <h1> Jamming </h1>
 
       <SearchBar />
       <div className="playlist-container">
-        <SearchResults />
+        <SearchResults tracks={tracks} />
 
         <Playlist />
       </div>
