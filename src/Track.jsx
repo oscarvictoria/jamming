@@ -5,7 +5,10 @@ function Track(props) {
   return (
     <li>
       <p> {props.track.name} </p>
-      {props.track.artist} | {props.track.album}
+      {props.track.artist} | {props.track.album}{" "}
+      {props.addTrack && (
+        <button onClick={() => props.addTrack(props.track)}> + </button>
+      )}
     </li>
   );
 }

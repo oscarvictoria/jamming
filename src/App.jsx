@@ -46,13 +46,27 @@ function App() {
     },
   ]);
 
+  function addTrack(song) {
+    setPlaylistTracks((prev) => {
+      const isDuplicate = prev.some((item) => {
+        return item.id === song.id;
+      });
+
+      if (isDuplicate) {
+        return prev;
+      } else {
+        return [...prev, song];
+      }
+    });
+  }
+
   return (
     <div>
       <h1> Jamming </h1>
 
       <SearchBar />
       <div className="playlist-container">
-        <SearchResults tracks={tracks} />
+        <SearchResults addTrack={addTrack} tracks={tracks} />
 
         <Playlist playListName={playListName} playListTracks={playListTracks} />
       </div>
