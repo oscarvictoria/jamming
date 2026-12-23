@@ -6,7 +6,10 @@ function Playlist(props) {
     <div>
       <h2> Playlist: {props.playListName} </h2>
 
-      <Tracklist tracks={props.playListTracks} />
+      <Tracklist
+        tracks={props.playListTracks}
+        removeTrack={props.removeTrack}
+      />
       <button> Save to Spotify </button>
     </div>
   );

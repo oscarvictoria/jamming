@@ -8,7 +8,12 @@ function Tracklist(props) {
       <ul>
         {props.tracks.map((track) => {
           return (
-            <Track track={track} key={track.id} addTrack={props.addTrack} />
+            <Track
+              track={track}
+              key={track.id}
+              addTrack={props.addTrack}
+              removeTrack={props.removeTrack}
+            />
           );
         })}
       </ul>

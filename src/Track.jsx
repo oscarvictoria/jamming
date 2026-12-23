@@ -9,6 +9,9 @@ function Track(props) {
       {props.addTrack && (
         <button onClick={() => props.addTrack(props.track)}> + </button>
       )}
+      {props.removeTrack && (
+        <button onClick={() => props.removeTrack(props.track)}> - </button>
+      )}
     </li>
   );
 }

@@ -60,6 +60,14 @@ function App() {
     });
   }
 
+  function removeTrack(song) {
+    setPlaylistTracks((prev) => {
+      return prev.filter((track) => {
+        return track.id !== song.id;
+      });
+    });
+  }
+
   return (
     <div>
       <h1> Jamming </h1>
@@ -68,7 +76,11 @@ function App() {
       <div className="playlist-container">
         <SearchResults addTrack={addTrack} tracks={tracks} />
 
-        <Playlist playListName={playListName} playListTracks={playListTracks} />
+        <Playlist
+          playListName={playListName}
+          playListTracks={playListTracks}
+          removeTrack={removeTrack}
+        />
       </div>
     </div>
   );
