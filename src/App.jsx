@@ -14,18 +14,21 @@ function App() {
       name: "Wonderwall",
       artist: "Oasis",
       album: "Morning Glory?",
+      uri: "spotify:track:abc123",
     },
     {
       id: 2,
       name: "Slide Away",
       artist: "Oasis",
       album: "Definitely Maybe",
+      uri: "spotify:track:abc456",
     },
     {
       id: 3,
       name: "Don't Look Back in Anger",
       artist: "Oasis",
       album: "Morning Glory?",
+      uri: "spotify:track:def-123",
     },
   ];
 
@@ -37,12 +40,14 @@ function App() {
       name: "Bitter Sweet Symphony",
       artist: "The Verve",
       album: "Urban Hymns",
+      uri: "spotify:track:gsc-568",
     },
     {
       id: 5,
       name: "Common People",
       artist: "Pulp",
       album: "Different Class",
+      uri: "spotify:track:ksc-588",
     },
   ]);
 
@@ -72,6 +77,14 @@ function App() {
     setPlaylistName(name);
   }
 
+  function savePlaylist() {
+    const trackUris = playListTracks.map((track) => {
+      return track.uri;
+    });
+
+    console.log(trackUris);
+  }
+
   return (
     <div>
       <h1> Jamming </h1>
@@ -85,6 +98,7 @@ function App() {
           playListTracks={playListTracks}
           removeTrack={removeTrack}
           updatePlaylistName={updatePlaylistName}
+          savePlaylist={savePlaylist}
         />
       </div>
     </div>

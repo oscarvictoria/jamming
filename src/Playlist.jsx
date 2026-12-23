@@ -18,7 +18,7 @@ function Playlist(props) {
         tracks={props.playListTracks}
         removeTrack={props.removeTrack}
       />
-      <button> Save to Spotify </button>
+      <button onClick={props.savePlaylist}> Save to Spotify </button>
     </div>
   );
 }
