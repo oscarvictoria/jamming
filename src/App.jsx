@@ -68,6 +68,10 @@ function App() {
     });
   }
 
+  function updatePlaylistName(name) {
+    setPlaylistName(name);
+  }
+
   return (
     <div>
       <h1> Jamming </h1>
@@ -80,6 +84,7 @@ function App() {
           playListName={playListName}
           playListTracks={playListTracks}
           removeTrack={removeTrack}
+          updatePlaylistName={updatePlaylistName}
         />
       </div>
     </div>
