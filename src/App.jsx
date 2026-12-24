@@ -6,31 +6,83 @@ import "./App.css";
 import SearchBar from "./SearchBar";
 import SearchResults from "./SearchResults";
 import Playlist from "./Playlist";
+import { authorizeSpotify, getAccessToken } from "./spotifyAuth";
 
 function App() {
-  const tracks = [
-    {
-      id: 1,
-      name: "Wonderwall",
-      artist: "Oasis",
-      album: "Morning Glory?",
-      uri: "spotify:track:abc123",
-    },
-    {
-      id: 2,
-      name: "Slide Away",
-      artist: "Oasis",
-      album: "Definitely Maybe",
-      uri: "spotify:track:abc456",
-    },
-    {
-      id: 3,
-      name: "Don't Look Back in Anger",
-      artist: "Oasis",
-      album: "Morning Glory?",
-      uri: "spotify:track:def-123",
-    },
-  ];
+  async function searchSpotify(searchTerm) {
+    if (!accessToken) {
+      console.log("Connect to Spotify first");
+      return;
+    }
+
+    const params = new URLSearchParams({
+      q: searchTerm,
+      type: "track",
+      limit: "10",
+    });
+
+    const response = await fetch(
+      `https://api.spotify.com/v1/search?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      },
+    );
+
+    if (response.ok) {
+      const data = await response.json();
+
+      const results = data.tracks.items.map((track) => {
+        return {
+          id: track.id,
+          name: track.name,
+          artist: track.artists.map((artist) => artist.name).join(", "),
+          album: track.album.name,
+          uri: track.uri,
+        };
+      });
+
+      console.log("Search results:", results);
+      setTracks(results);
+
+      setTracks(results);
+    } else {
+      console.log(response.status);
+    }
+  }
+
+  async function getSpotifyProfile() {
+    const response = await fetch("https://api.spotify.com/v1/me", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log(data);
+    } else {
+      console.log(response.status);
+    }
+  }
+
+  const [accessToken, setAccessToken] = useState(null);
+
+  async function handleGetAccessToken() {
+    try {
+      const token = await getAccessToken();
+      setAccessToken(token);
+
+      console.log("Access token received successfully");
+    } catch (error) {
+      console.error(error.message);
+    }
+  }
+
+  const [tracks, setTracks] = useState([]);
 
   const [playListName, setPlaylistName] = useState("90s Favorites");
 
@@ -89,7 +141,16 @@ function App() {
     <div>
       <h1> Jamming </h1>
 
-      <SearchBar />
+      <button onClick={authorizeSpotify}>Connect to Spotify</button>
+      <button onClick={handleGetAccessToken}>Complete Authorization</button>
+
+      {accessToken && <p>Connected to Spotify!</p>}
+
+      {accessToken && (
+        <button onClick={getSpotifyProfile}>Test Spotify Connection</button>
+      )}
+
+      <SearchBar searchSpotify={searchSpotify} />
       <div className="playlist-container">
         <SearchResults addTrack={addTrack} tracks={tracks} />
 
