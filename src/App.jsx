@@ -44,9 +44,6 @@ function App() {
         };
       });
 
-      console.log("Search results:", results);
-      setTracks(results);
-
       setTracks(results);
     } else {
       console.log(response.status);
@@ -86,22 +83,7 @@ function App() {
 
   const [playListName, setPlaylistName] = useState("90s Favorites");
 
-  const [playListTracks, setPlaylistTracks] = useState([
-    {
-      id: 4,
-      name: "Bitter Sweet Symphony",
-      artist: "The Verve",
-      album: "Urban Hymns",
-      uri: "spotify:track:gsc-568",
-    },
-    {
-      id: 5,
-      name: "Common People",
-      artist: "Pulp",
-      album: "Different Class",
-      uri: "spotify:track:ksc-588",
-    },
-  ]);
+  const [playListTracks, setPlaylistTracks] = useState([]);
 
   function addTrack(song) {
     setPlaylistTracks((prev) => {
@@ -129,12 +111,69 @@ function App() {
     setPlaylistName(name);
   }
 
-  function savePlaylist() {
+  async function savePlaylist() {
+    if (!accessToken || !playListName.trim() || !playListTracks.length) {
+      alert("Connect to Spotify, enter a name and add songs.");
+      return;
+    }
+
+    if (playListTracks.length > 100) {
+      alert("Please select a maximum of 100 songs.");
+      return;
+    }
+
     const trackUris = playListTracks.map((track) => {
       return track.uri;
     });
 
-    console.log(trackUris);
+    try {
+      // Create the playlist
+      const response = await fetch("https://api.spotify.com/v1/me/playlists", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: playListName,
+          public: false,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Playlist creation failed: ${response.status}`);
+      }
+
+      const playlist = await response.json();
+
+      // Add songs to the playlist
+      const tracksResponse = await fetch(
+        `https://api.spotify.com/v1/playlists/${playlist.id}/items`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            uris: trackUris,
+          }),
+        },
+      );
+
+      if (!tracksResponse.ok) {
+        throw new Error(
+          `Playlist created, but adding songs failed: ${tracksResponse.status}`,
+        );
+      }
+
+      alert("Playlist saved successfully!");
+
+      setPlaylistTracks([]);
+      setPlaylistName("New Playlist");
+    } catch (error) {
+      alert(error.message);
+    }
   }
 
   return (
